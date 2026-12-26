@@ -56,7 +56,10 @@ const handle = element("div", "nl-handle", "⠿ Drag to move");
 panel.append(handle, toolbar, content);
 document.documentElement.append(panel);
 
+const actions = {}; // label -> handler, also used by the toolbar popup
+
 function addButton(label, onClick) {
+  actions[label] = onClick;
   const button = element("button", "", label);
   button.onclick = onClick;
   toolbar.append(button);
@@ -71,6 +74,42 @@ const pauseButton = addButton("Pause", () => {
 });
 addButton("Save CSV", saveCsv);
 const startButton = addButton("Start", startTranslator);
+addButton("Discard", discardSession);
+const dockButton = addButton("Dock below", () => {
+  const docked = panel.classList.toggle("nl-docked");
+  dockButton.textContent = docked ? "Float panel" : "Fit below player";
+  updateDock();
+});
+addButton("Close", () => setClosed(true));
+
+// Shrink the player only while the docked panel is open.
+function updateDock() {
+  const active = panel.classList.contains("nl-docked") && !panel.classList.contains("nl-closed");
+  document.documentElement.classList.toggle("nl-shrink", active);
+  window.dispatchEvent(new Event("resize")); // let the player re-measure
+}
+
+const openButton = element("button", "nl-open", "NL");
+openButton.title = "Open Dutch Subtitle Tutor";
+openButton.onclick = () => setClosed(false);
+panel.append(openButton);
+
+// While closed, only the NL button shows and subtitles are not read.
+function setClosed(closed) {
+  panel.classList.toggle("nl-closed", closed);
+  updateDock();
+  if (!closed) readSubtitle();
+}
+
+// Forget the words and grammar collected so far.
+function discardSession() {
+  if (!confirm("Discard all words and grammar from this session?")) return;
+  lineCache.clear();
+  words.clear();
+  grammar.clear();
+  current = null;
+  render();
+}
 
 // Drag the panel by its handle, keeping the handle on screen.
 let grab = null;
@@ -217,7 +256,7 @@ let debounce;
 function readSubtitle() {
   const box = document.querySelector(".player-timedtext");
   const line = box?.innerText.replace(/\s+/g, " ").trim();
-  if (!translator || paused || !line || line === lastLine) return;
+  if (!translator || paused || panel.classList.contains("nl-closed") || !line || line === lastLine) return;
   lastLine = line;
   handleLine(line).catch((error) => {
     content.textContent = `Could not translate: ${error.message}. Reload the page.`;
@@ -231,3 +270,13 @@ new MutationObserver((records) => {
 }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });
 
 render();
+
+// Commands from the toolbar popup.
+startButton.className = "nl-start";
+dockButton.className = "nl-dock";
+dockButton.textContent = "Fit below player";
+actions["Show / Hide"] = () => setClosed(!panel.classList.contains("nl-closed"));
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  reply({ ok: true });
+  setTimeout(() => actions[message.action]?.());
+});

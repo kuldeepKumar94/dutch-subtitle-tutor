@@ -1,7 +1,7 @@
 #nl-tutor {
-  position: fixed; top: 70px; right: 12px; z-index: 2147483647;
-  width: 340px; max-height: 65vh; overflow: auto; padding: 12px;
-  background: #14213d; color: #fff; font: 15px/1.5 system-ui, sans-serif;
+  position: fixed; top: 70px; left: max(0px, calc(100vw - 390px)); z-index: 2147483647;
+  width: 340px; height: auto; max-height: 90vh; min-width: 240px; min-height: 120px; max-width: 90vw; resize: both; color-scheme: dark; overflow: auto; padding: 12px;
+  background: rgba(20, 33, 61, 0.6); color: #fff; text-shadow: 0 1px 2px #000; font: 15px/1.5 system-ui, sans-serif;
   border-top: 4px solid #ff8c1a; border-radius: 6px;
 }
 #nl-tutor .nl-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
@@ -18,3 +18,20 @@
 #nl-tutor .c5 { border-color: #ff9ecb; }
 #nl-tutor .nl-handle { cursor: move; user-select: none; touch-action: none; color: #cbd5e1; margin-bottom: 8px; }
 #nl-tutor a { color: #8ecbff; }
+#nl-tutor button { text-shadow: none; }
+#nl-tutor .nl-open { display: none; }
+#nl-tutor.nl-closed { width: auto; padding: 6px; }
+#nl-tutor.nl-closed > * { display: none; }
+#nl-tutor.nl-closed > .nl-open { display: block; }
+#nl-tutor.nl-closed { width: auto !important; height: auto !important; min-width: 0; min-height: 0; resize: none; }
+#nl-tutor.nl-docked:not(.nl-closed) {
+  left: 0 !important; top: auto !important; right: 0 !important; bottom: 0;
+  width: auto !important; height: 30vh !important; max-width: none; box-sizing: border-box; resize: none;
+}
+#nl-tutor.nl-docked .nl-handle { display: none; }
+html.nl-shrink .watch-video { height: 70vh !important; }
+/* Clean, see-through look; controls live in the toolbar popup. */
+#nl-tutor { background: rgba(0, 0, 0, 0.3); border: 0; }
+#nl-tutor .nl-bar button:not(.nl-start) { display: none; }
+#nl-tutor .nl-bar .nl-start { width: 100%; padding: 10px; font: 600 16px system-ui, sans-serif; }
+#nl-tutor .nl-bar .nl-dock { display: block; width: 100%; padding: 10px; font: 600 15px system-ui, sans-serif; }

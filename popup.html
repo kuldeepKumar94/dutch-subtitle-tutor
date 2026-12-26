@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { width: 240px; margin: 0; padding: 12px; background: #111; color: #fff; font: 14px system-ui, sans-serif; }
+  button { display: block; width: 100%; margin-bottom: 8px; padding: 10px; border: 0; border-radius: 6px;
+           background: #fff; color: #111; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button:hover, button:focus-visible { background: #ffd166; }
+</style>
+<button data-action="Show / Hide">Show / hide panel</button>
+<button data-action="This line">This line</button>
+<button data-action="Summary">Summary</button>
+<button data-action="Pause">Pause / resume</button>
+<button data-action="Dock below">Fit below player / float</button>
+<button data-action="Save CSV">Save CSV</button>
+<button data-action="Discard">Discard session</button>
+<div id="status" role="status"></div>
+<script src="popup.js"></script>
