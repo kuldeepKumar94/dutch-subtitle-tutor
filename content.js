@@ -77,7 +77,7 @@ const startButton = addButton("Start", startTranslator);
 addButton("Discard", discardSession);
 const dockButton = addButton("Dock below", () => {
   const docked = panel.classList.toggle("nl-docked");
-  dockButton.textContent = docked ? "Float panel" : "Fit below player";
+  dockButton.textContent = docked ? "⤢ Float" : "Fit below player";
   updateDock();
 });
 addButton("Close", () => setClosed(true));
@@ -165,6 +165,29 @@ function wordPairs(pairs) {
   return paragraph;
 }
 
+// One small button per hint; click it to show or hide the explanation.
+function grammarHints(hints) {
+  const box = element("div", "nl-hints");
+  const detail = element("div", "nl-detail");
+  let openTitle = "";
+  for (const [title, note] of hints) {
+    const chip = element("button", "nl-chip", `💡 ${title}`);
+    chip.onclick = () => {
+      openTitle = openTitle === title ? "" : title;
+      detail.replaceChildren();
+      if (!openTitle) return;
+      const link = element("a", "", " Learn more");
+      link.href = REFERENCES[title] || GENERAL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      detail.append(note, link);
+    };
+    box.append(chip);
+  }
+  box.append(detail);
+  return box;
+}
+
 function render() {
   content.replaceChildren();
   if (view === "summary") {
@@ -172,7 +195,7 @@ function render() {
     addList(`Grammar (${grammar.size})`, grammar);
   } else if (current) {
     content.append(wordPairs(current.pairs), element("p", "", current.full));
-    addList("Grammar", current.grammar);
+    if (current.grammar.length) content.append(grammarHints(current.grammar));
   } else {
     content.textContent = translator
       ? "Turn on Dutch subtitles and press play."

@@ -1,14 +1,34 @@
 {
   "manifest_version": 3,
   "name": "Dutch Subtitle Tutor",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "description": "Learn Dutch from streaming subtitles with word-by-word English and grammar notes.",
   "minimum_chrome_version": "138",
   "content_scripts": [
     {
-      "matches": ["https://www.netflix.com/*"],
-      "js": ["content.js"],
-      "css": ["panel.css"]
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ]
     }
-  ]
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dutch Subtitle Tutor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

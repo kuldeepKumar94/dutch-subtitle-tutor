@@ -36,6 +36,8 @@ Keep the folder in place, because Chrome loads the extension from it.
 | Summary | Lists words and grammar from this session |
 | Pause / Resume | Stops or restarts reading subtitles (the video keeps playing) |
 | Save CSV | Downloads `dutch-summary.csv` |
+| Discard | Clears the session's words and grammar, after asking |
+| Close / NL | Hides the panel / opens it again |
 
 The CSV has four columns: `kind` (word, grammar or reference), `item`, `meaning` and `reference`.
 
@@ -55,6 +57,9 @@ flowchart TD
     H --> I
     H --> J[Save CSV on click]
 ```
+
+## Toolbar buttons
+Click the extension icon (pin it from the puzzle menu) for large buttons that control the panel. **Start** stays in the panel.
 
 ## How it works
 1. A `MutationObserver` notices when the page changes.

@@ -35,3 +35,17 @@ html.nl-shrink .watch-video { height: 70vh !important; }
 #nl-tutor .nl-bar button:not(.nl-start) { display: none; }
 #nl-tutor .nl-bar .nl-start { width: 100%; padding: 10px; font: 600 16px system-ui, sans-serif; }
 #nl-tutor .nl-bar .nl-dock { display: block; width: 100%; padding: 10px; font: 600 15px system-ui, sans-serif; }
+
+/* Yellow theme */
+#nl-tutor h3 { color: #ffd400; }
+#nl-tutor .nl-bar .nl-start, #nl-tutor .nl-bar .nl-dock, #nl-tutor .nl-open { background: #ffd400; color: #111; }
+#nl-tutor .nl-chip { background: transparent; color: #ffd400; border: 1px solid #ffd400; border-radius: 12px; margin: 0 4px 4px 0; padding: 2px 8px; font-size: 13px; text-shadow: none; }
+#nl-tutor .nl-detail { font-size: 14px; }
+
+/* Compact strip below the player */
+#nl-tutor.nl-docked:not(.nl-closed) { height: 150px !important; min-height: 0; padding: 6px 110px; text-align: center; }
+#nl-tutor.nl-docked p { font-size: 16px; margin: 2px 0; }
+#nl-tutor.nl-docked p span { margin-bottom: 0; }
+#nl-tutor.nl-docked .nl-bar { position: absolute; top: 6px; right: 8px; margin: 0; }
+#nl-tutor.nl-docked .nl-bar .nl-dock, #nl-tutor.nl-docked .nl-bar .nl-start { width: auto; padding: 4px 8px; font-size: 13px; }
+html.nl-shrink .watch-video { height: calc(100vh - 150px) !important; }
