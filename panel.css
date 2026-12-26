@@ -1,0 +1,20 @@
+#nl-tutor {
+  position: fixed; top: 70px; right: 12px; z-index: 2147483647;
+  width: 340px; max-height: 65vh; overflow: auto; padding: 12px;
+  background: #14213d; color: #fff; font: 15px/1.5 system-ui, sans-serif;
+  border-top: 4px solid #ff8c1a; border-radius: 6px;
+}
+#nl-tutor .nl-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#nl-tutor button { background: #fff; color: #14213d; border: 0; border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+#nl-tutor h3 { font-size: 14px; color: #ffb366; margin: 12px 0 4px; }
+#nl-tutor p { font-size: 19px; margin: 6px 0; }
+#nl-tutor p span { display: inline-block; text-align: center; margin: 0 2px 6px; border-bottom: 3px solid; }
+#nl-tutor p small { display: block; font-size: 13px; color: #cbd5e1; }
+#nl-tutor .c0 { border-color: #ff6b6b; }
+#nl-tutor .c1 { border-color: #ffd93d; }
+#nl-tutor .c2 { border-color: #6bcb77; }
+#nl-tutor .c3 { border-color: #4dd0e1; }
+#nl-tutor .c4 { border-color: #b39ddb; }
+#nl-tutor .c5 { border-color: #ff9ecb; }
+#nl-tutor .nl-handle { cursor: move; user-select: none; touch-action: none; color: #cbd5e1; margin-bottom: 8px; }
+#nl-tutor a { color: #8ecbff; }
