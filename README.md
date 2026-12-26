@@ -25,6 +25,8 @@ A free Chrome extension for learning Dutch while you watch Netflix with **Englis
 Keep the folder in place, because Chrome loads the extension from it.
 
 ## How to use
+Most buttons are in the toolbar popup: click the yellow **NL** icon. **Fit below player** and **Start** are also on the panel. Grammar hints are 💡 buttons you can click.
+
 1. Play a title with English audio and Dutch subtitles.
 2. Click **Start** in the panel. The first time, Chrome downloads a language model.
 3. Watch, and pause the video when you want to study a line.
@@ -35,6 +37,7 @@ Keep the folder in place, because Chrome loads the extension from it.
 | This line | Shows the current subtitle's words, translation and grammar |
 | Summary | Lists words and grammar from this session |
 | Pause / Resume | Stops or restarts reading subtitles (the video keeps playing) |
+| Fit below player / Float | Docks the panel under the video, or frees it again |
 | Save CSV | Downloads `dutch-summary.csv` |
 | Discard | Clears the session's words and grammar, after asking |
 | Close / NL | Hides the panel / opens it again |
@@ -77,6 +80,9 @@ de/het, een, niet/geen, modal verbs, subclause word order, "er", past participle
 | `manifest.json` | Extension settings (Manifest V3) |
 | `content.js` | Subtitle reading, translation, grammar rules, panel and CSV export |
 | `panel.css` | Panel appearance |
+| `popup.html`, `popup.js` | Toolbar popup buttons |
+| `icons/` | Extension icons |
+| `PRIVACY.md` | Privacy policy |
 | `LICENSE` | MIT license |
 
 ## Customizing
